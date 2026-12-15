@@ -1,0 +1,21 @@
+name: Executar Comandos Linux
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch: # Permite rodar manualmente pela aba Actions
+
+jobs:
+  rodar-linux:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Atualizar pacotes e rodar comandos
+        run: |
+          sudo apt update
+          uname -a
+          ls -la
+          echo "Comando Linux executado com sucesso!"
